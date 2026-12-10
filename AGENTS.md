@@ -15,3 +15,8 @@ smed is an event-driven C++ backtesting engine and a learning/portfolio project.
 - README.md belongs to the project owner. Do not create or rewrite it unless asked.
 - Never commit secrets, credentials or restricted market data. Do not enable real trading or provision paid infrastructure without explicit approval.
 - Respond in Swedish; use English for code, identifiers and project documentation unless requested otherwise.
+
+## Naming conventions
+- Use `snake_case` for new source and header filenames, directories, functions, variables and namespaces, for example `csv_input.cpp`, `csv_input.hpp` and `get_market_data`.
+- Use `PascalCase` for types, for example `Trade`. Keep conventional filenames required by tools, such as `CMakeLists.txt`.
+- Preserve existing names during unrelated changes. Apply renames when they are part of the task.
