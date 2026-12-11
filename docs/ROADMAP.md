@@ -1,6 +1,6 @@
 # smed — Product roadmap
 
-Each iteration produces a runnable, verifiable increment. Check items only when implemented and verified; this is also the progress tracker. No separate completed list or fixed deadlines. Aim to reach V0.4 before the April–May 2027 job search; this is a target, not a deadline. Learning objectives guide mentoring and review; use isolated exercises rather than forcing unsuitable constructs into production code. Adjust scope with the owner as evidence changes. V0.1–V0.4 are the portfolio priorities; a reliable V0.2 is already a useful demonstration. Hosting and live trading are not prerequisites for job applications.
+Each iteration produces a runnable, verifiable increment. Check items only when implemented and verified; this is also the progress tracker. No separate completed list or fixed deadlines. Learning objectives guide mentoring and review; use isolated exercises rather than forcing unsuitable constructs into production code. Adjust scope with the owner as evidence changes. V0.1–V0.4 are the portfolio priorities; a reliable V0.2 is already a useful demonstration.
 
 ## V0.1 — Market data replay
 **Objective:** Replay historical or synthetic trade events deterministically through a CLI.
