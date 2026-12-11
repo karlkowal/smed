@@ -9,10 +9,10 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 
 ### Foundation
 - [x] Initialize repository and a minimal CMake/C++23 build with warnings.
-- [ ] Establish a small runnable example and test setup (GoogleTest is a candidate).
+- [x] Establish a small runnable example and test setup (GoogleTest is a candidate).
 ### Market data
-- [ ] Define trade fields, CSV schema, timestamp units and numeric conventions.
-- [ ] Load a small synthetic fixture; add historical data with documented provenance and licensing when available.
+- [x] Define trade fields, CSV schema, timestamp units and numeric conventions.
+- [x] Load a small synthetic fixture; add historical data with documented provenance and licensing when available.
 - [ ] Validate malformed rows, invalid prices/volumes and timestamp ordering; document rejection policy.
 ### Replay
 - [ ] Process events chronologically with a deterministic tie-break rule.

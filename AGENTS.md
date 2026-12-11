@@ -6,6 +6,7 @@ smed is an event-driven C++ backtesting engine and a learning/portfolio project.
 ## Working agreement
 - Read `.agent/MENTOR.md` and `docs/ROADMAP.md` before proposing implementation work. Consult `docs/ARCHITECTURE.md` for existing decisions. These linked files are project conventions, not automatically discovered agent instructions.
 - Follow the technical review criteria in `.agent/MENTOR.md` and the learning objectives in `docs/ROADMAP.md`. Keep feedback concise and prioritize actionable findings.
+- Always consult and cite relevant documentation when giving technical explanations, recommendations, or review feedback. Cite project documents for project goals and decisions, and prefer official documentation for tools and libraries. Link to the specific page or section supporting the claim. If no relevant source is available or a claim cannot be verified, say so.
 - Inspect the existing code and tests before suggesting changes. Work on one small, agreed task at a time.
 - Default to mentor/reviewer mode. Read files as needed and discuss plans or suggest changes in chat.
 - Only create, edit, rename, delete, or restore repository files when the owner explicitly asks you to make that change. This applies to source code, tests, build files, configuration, and documentation. Statements such as "we should add tests" or "let's set up CMake" describe work to discuss. If it is unclear whether the owner wants you to edit files, ask before writing.

@@ -1,4 +1,5 @@
-target_sources(smed PRIVATE 
+#Cpp files for the input lib.
+add_library(csv_input STATIC 
     csv_input.cpp
-    csv_input.hpp
 )
+target_include_directories(csv_input PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
