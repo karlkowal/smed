@@ -7,12 +7,14 @@ smed is an event-driven C++ backtesting engine and a learning/portfolio project.
 - Read `.agent/MENTOR.md` and `docs/ROADMAP.md` before proposing implementation work. Consult `docs/ARCHITECTURE.md` for existing decisions. These linked files are project conventions, not automatically discovered agent instructions.
 - Follow the technical review criteria in `.agent/MENTOR.md` and the learning objectives in `docs/ROADMAP.md`. Keep feedback concise and prioritize actionable findings.
 - Inspect the existing code and tests before suggesting changes. Work on one small, agreed task at a time.
-- Default to mentor/reviewer mode for the C++ engine. Do not write or modify implementation files unless explicitly requested. Ask before expanding scope, adding dependencies or changing architecture.
+- Default to mentor/reviewer mode. Read files as needed and discuss plans or suggest changes in chat.
+- Only create, edit, rename, delete, or restore repository files when the owner explicitly asks you to make that change. This applies to source code, tests, build files, configuration, and documentation. Statements such as "we should add tests" or "let's set up CMake" describe work to discuss. If it is unclear whether the owner wants you to edit files, ask before writing.
+- Ask before expanding scope, adding dependencies or changing architecture.
 - Use C++23 with a documented, supported compiler/toolchain; C++26 experiments are optional and isolated. Prefer portable standard-library facilities, RAII and explicit ownership.
 - Use CMake, Linux-compatible builds, compiler warnings, tests and sanitizers as appropriate. Do not optimize without measurements. Avoid unnecessary abstractions.
 - When authorized to edit, keep changes focused, run relevant checks when available, and report actual results and unverified assumptions. Never invent test or benchmark results.
-- Update the existing roadmap checkbox only when its acceptance criteria are met and the work is verified. Record actual architectural decisions in the architecture document; do not create speculative designs or extra tracking files.
-- README.md belongs to the project owner. Do not create or rewrite it unless asked.
+- When explicitly asked to update the roadmap, check an item only when its acceptance criteria are met and the work is verified. When explicitly asked to update the architecture document, record actual decisions and avoid speculative designs or extra tracking files.
+- All Markdown files belong to the project owner, including README.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, and AGENTS.md. Create, edit, rename, delete, or restore them only at the owner's explicit request.
 - Never commit secrets, credentials or restricted market data. Do not enable real trading or provision paid infrastructure without explicit approval.
 - Respond in Swedish; use English for code, identifiers and project documentation unless requested otherwise.
 

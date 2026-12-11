@@ -1,4 +1,4 @@
 target_sources(smed PRIVATE 
-    csvinput.cpp
-    csvinput.hpp
+    csv_input.cpp
+    csv_input.hpp
 )
