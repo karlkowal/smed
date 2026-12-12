@@ -1,6 +1,20 @@
 #include "csv_input.hpp"
 
+#include <stdexcept>
+#include <string>
+
 #include <gtest/gtest.h>
+
+namespace {
+void expect_csv_error(const std::string& file_path, const std::string& expected_error) {
+    try {
+        getMarketData(file_path);
+        FAIL() << "Expected std::runtime_error for " << file_path;
+    } catch (const std::runtime_error& error) {
+        EXPECT_EQ(expected_error, error.what()) << file_path;
+    }
+}
+} 
 
 //CsvInput is the name of the group and the test ReadsFiveTrades
 TEST(CsvInput, ReadsFiveTrades)
@@ -12,161 +26,128 @@ TEST(CsvInput, ReadsFiveTrades)
 
 TEST(CsvInput, ThrowsForMissingFile)
 {
-    try {
-        getMarketData("Invalid path to file");
-        FAIL() << "Expected std::runtime_error";
-    }
-    catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Could not read file at: Invalid path to file");
-    }
+    expect_csv_error(
+        "Invalid path to file",
+        "Could not read file at: Invalid path to file"
+    );
 }
 
 TEST(CsvInput, ThrowsForInvalidPrice)
 {
-    try {
-        getMarketData("fixtures/invalid/invalid_price.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid price on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/invalid_price.csv",
+        "Invalid price on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForInvalidVolume)
 {
-    try {
-        getMarketData("fixtures/invalid/invalid_volume.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid volume on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/invalid_volume.csv",
+        "Invalid volume on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForInvalidTimestamp)
 {
-    try {
-        getMarketData("fixtures/invalid/invalid_timestamp.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid timestamp on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/invalid_timestamp.csv",
+        "Invalid timestamp on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForOutOfRangePrice)
 {
-    try {
-        getMarketData("fixtures/out_of_range/price_out_of_range.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Price out of range on line 3");
-    }
+    expect_csv_error(
+        "fixtures/out_of_range/price_out_of_range.csv",
+        "Price out of range on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForOutOfRangeVolume)
 {
-    try {
-        getMarketData("fixtures/out_of_range/volume_out_of_range.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Volume out of range on line 3");
-    }
+    expect_csv_error(
+        "fixtures/out_of_range/volume_out_of_range.csv",
+        "Volume out of range on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForOutOfRangeTimestamp)
 {
-    try {
-        getMarketData("fixtures/out_of_range/timestamp_out_of_range.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Timestamp out of range on line 3");
-    }
+    expect_csv_error(
+        "fixtures/out_of_range/timestamp_out_of_range.csv",
+        "Timestamp out of range on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForTrailingCharactersOnPrice)
 {
-    try {
-        getMarketData("fixtures/trailing_characters/price.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid price on line 3");
-    }
+    expect_csv_error(
+        "fixtures/trailing_characters/price.csv",
+        "Invalid price on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForTrailingCharactersOnVolume)
 {
-    try {
-        getMarketData("fixtures/trailing_characters/volume.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid volume on line 3");
-    }
+    expect_csv_error(
+        "fixtures/trailing_characters/volume.csv",
+        "Invalid volume on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForTrailingCharactersOnTimestamp)
 {
-    try {
-        getMarketData("fixtures/trailing_characters/timestamp.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid timestamp on line 3");
-    }
+    expect_csv_error(
+        "fixtures/trailing_characters/timestamp.csv",
+        "Invalid timestamp on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForInvalidCsvHeader)
 {
-    try {
-        getMarketData("fixtures/invalid/invalid_header.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Invalid CSV header");
-    }
+    expect_csv_error(
+        "fixtures/invalid/invalid_header.csv",
+        "Invalid CSV header"
+    );
 }
 
 TEST(CsvInput, ThrowsForNegativeVolume)
 {
-    try {
-        getMarketData("fixtures/invalid/negative_volume.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Volume is negative or zero on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/negative_volume.csv",
+        "Volume is negative or zero on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForZeroVolume)
 {
-    try {
-        getMarketData("fixtures/invalid/zero_volume.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Volume is negative or zero on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/zero_volume.csv",
+        "Volume is negative or zero on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForNegativePrice)
 {
-    try {
-        getMarketData("fixtures/invalid/negative_price.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Price is negative or zero on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/negative_price.csv",
+        "Price is negative or zero on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForZeroPrice)
 {
-    try {
-        getMarketData("fixtures/invalid/zero_price.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Price is negative or zero on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/zero_price.csv",
+        "Price is negative or zero on line 3"
+    );
 }
 
 TEST(CsvInput, ThrowsForTimestampOutOfOrder)
 {
-    try {
-        getMarketData("fixtures/invalid/timestamp_out_of_order.csv");
-        FAIL() << "Expected std::runtime_error";
-    } catch (const std::runtime_error& error) {
-        EXPECT_STREQ(error.what(), "Timestamp out of order on line 3");
-    }
+    expect_csv_error(
+        "fixtures/invalid/timestamp_out_of_order.csv",
+        "Timestamp out of order on line 3"
+    );
 }

@@ -9,9 +9,9 @@
 #include <cmath>
 
 namespace {
-    std::int64_t parse_timestamp(const std::string& text, std::size_t line_number, std::int64_t timestamp);
-    double parse_price(const std::string& text, std::size_t line_number);
-    int parse_volume(const std::string& text, std::size_t line_number);
+std::int64_t parse_timestamp(const std::string& text, std::size_t line_number, std::int64_t timestamp);
+double parse_price(const std::string& text, std::size_t line_number);
+int parse_volume(const std::string& text, std::size_t line_number);
 }
 
 std::vector<Trade> getMarketData(const std::string& inputString) {
@@ -59,101 +59,101 @@ std::vector<Trade> getMarketData(const std::string& inputString) {
 }
 
 namespace {
-    double parse_price(const std::string& text, std::size_t line_number){
-        try {
+double parse_price(const std::string& text, std::size_t line_number){
+    try {
 
-            std::size_t pos {};
-            auto price {std::stod(text, &pos)};
-            if(pos != text.size()) {
-                throw std::runtime_error(
-                    "Invalid price on line " + std::to_string(line_number)
-                );
-            }
-
-            if(price <= 0 || !std::isfinite(price)) {
-                throw std::runtime_error(
-                    "Price is negative or zero on line " + std::to_string(line_number)
-                );
-            }
-
-            return price;
-
-        } catch (const std::invalid_argument&) {
+        std::size_t pos {};
+        auto price {std::stod(text, &pos)};
+        if(pos != text.size()) {
             throw std::runtime_error(
                 "Invalid price on line " + std::to_string(line_number)
             );
-        } catch (const std::out_of_range&) {
+        }
+
+        if(price <= 0 || !std::isfinite(price)) {
             throw std::runtime_error(
-                "Price out of range on line " + std::to_string(line_number)
+                "Price is negative or zero on line " + std::to_string(line_number)
             );
         }
+
+        return price;
+
+    } catch (const std::invalid_argument&) {
+        throw std::runtime_error(
+            "Invalid price on line " + std::to_string(line_number)
+        );
+    } catch (const std::out_of_range&) {
+        throw std::runtime_error(
+            "Price out of range on line " + std::to_string(line_number)
+        );
     }
+}
 
-    int parse_volume(const std::string& text, std::size_t line_number) {
-        try{
+int parse_volume(const std::string& text, std::size_t line_number) {
+    try{
 
-            std::size_t pos {};
-            auto volume {std::stoi(text, &pos)};
-            if(pos != text.size()) {
-                throw std::runtime_error(
-                    "Invalid volume on line " + std::to_string(line_number)
-                );
-            }
-
-            if (volume <= 0) {
-                throw std::runtime_error(
-                    "Volume is negative or zero on line " + std::to_string(line_number)
-                );
-            }
-
-            return volume;
-
-        } catch (const std::invalid_argument&) {
+        std::size_t pos {};
+        auto volume {std::stoi(text, &pos)};
+        if(pos != text.size()) {
             throw std::runtime_error(
                 "Invalid volume on line " + std::to_string(line_number)
             );
-        } catch (const std::out_of_range&) {
+        }
+
+        if (volume <= 0) {
             throw std::runtime_error(
-                "Volume out of range on line " + std::to_string(line_number)
+                "Volume is negative or zero on line " + std::to_string(line_number)
             );
         }
+
+        return volume;
+
+    } catch (const std::invalid_argument&) {
+        throw std::runtime_error(
+            "Invalid volume on line " + std::to_string(line_number)
+        );
+    } catch (const std::out_of_range&) {
+        throw std::runtime_error(
+            "Volume out of range on line " + std::to_string(line_number)
+        );
     }
+}
     
-    std::int64_t parse_timestamp(const std::string& text, std::size_t line_number, std::int64_t previous_timestamp) {
-        try {
+std::int64_t parse_timestamp(const std::string& text, std::size_t line_number, std::int64_t previous_timestamp) {
+    try {
 
-            /* 
-            * Checks if stoll reads the fulls string or stops.
-            * Exempel 123a
-            * The text size would be 4 and the pos would be 3
-            * So we throw error here for "bad parsing" or something.
-            */
+        /* 
+        * Checks if stoll reads the fulls string or stops.
+        * Exempel 123a
+        * The text size would be 4 and the pos would be 3
+        * So we throw error here for "bad parsing" or something.
+        */
 
-            std::size_t pos{};
-            auto timestamp {std::stoll(text, &pos)};
+        std::size_t pos{};
+        auto timestamp {std::stoll(text, &pos)};
 
-            if(pos != text.size()) {
-                throw std::runtime_error(
-                    "Invalid timestamp on line " + std::to_string(line_number)
-                );
-            }
-
-            if (previous_timestamp > timestamp) {
-                throw std::runtime_error(
-                    "Timestamp out of order on line " + std::to_string(line_number)
-                );
-            }
-
-            return timestamp;
-
-        } catch (const std::invalid_argument&) {
+        if(pos != text.size()) {
             throw std::runtime_error(
                 "Invalid timestamp on line " + std::to_string(line_number)
             );
-        } catch (const std::out_of_range&) {
+        }
+
+        if (previous_timestamp > timestamp) {
             throw std::runtime_error(
-                "Timestamp out of range on line " + std::to_string(line_number)
+                "Timestamp out of order on line " + std::to_string(line_number)
             );
         }
+
+        return timestamp;
+
+    } catch (const std::invalid_argument&) {
+        throw std::runtime_error(
+            "Invalid timestamp on line " + std::to_string(line_number)
+        );
+    } catch (const std::out_of_range&) {
+        throw std::runtime_error(
+            "Timestamp out of range on line " + std::to_string(line_number)
+        );
     }
+}
 }
