@@ -28,6 +28,7 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 
 ### Strategy and events
 - [ ] Define strategy interaction with the event loop; prevent look-ahead bias.
+- [ ] Check the strategy's market data instrument list before replay. If empty, process all trades in the existing `std::vector<Trade>`. Otherwise, use a `std::map` keyed by instrument symbol to select the requested trade vectors and replay their events in chronological order. Test both cases.
 - [ ] Implement a simple reference strategy and explicit execution timing (no implicit same-event fills using unavailable information).
 ### Execution and portfolio
 - [ ] Define market orders, order/fill lifecycle and rejection rules.
@@ -92,18 +93,6 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 **Done:** A documented deployment runs a backtest and returns results securely.
 **Out of scope:** Real-money orders.
 
-## V0.6 — Paper trading
-**Objective:** Exercise the engine with live market data and simulated execution.
-
-**Learning objectives:** Asynchronous I/O, networking and robust failure handling.
-- [ ] Select a provider and document API/data limitations; handle reconnects, duplicates, gaps and stale data.
-- [ ] Separate simulated execution from any real execution adapter; paper mode must not submit real orders.
-- [ ] Add risk limits, kill switch, reconciliation, monitoring and failure tests.
-- [ ] Measure end-to-end and gateway acknowledgement latency (p50/p95/p99 and jitter); distinguish these from exchange matching latency.
-
-**Done:** Paper trading can run and recover safely under documented failure scenarios.
-**Out of scope:** Real-money trading.
-
 ## V1.0 — Portfolio release
 **Objective:** Publish a stable, demonstrable version; an earlier core-only portfolio release is encouraged.
 - [ ] Verify clean build, tests, sample data and reproducible demo.
@@ -111,6 +100,3 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 - [ ] Owner writes README with usage, design rationale and measured results; tag a release.
 
 **Done:** Another developer can reproduce the advertised functionality.
-
-## Future — Optional live trading
-Not a commitment or a prerequisite for the portfolio. Only after paper trading validation and explicit owner approval: evaluate venue, fees, legal/tax obligations, secure credentials, reconciliation, order idempotency, hard exposure/loss limits, kill switch and fail-closed behavior. Default to no leverage; any small real-money experiment (previously discussed around SEK 1,000) requires a separate decision and can lose money. Compare hosting regions using measured network latency before moving from Hetzner. No automatic activation of live orders.
