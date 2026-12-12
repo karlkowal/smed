@@ -7,9 +7,7 @@ TEST(CsvInput, ReadsFiveTrades)
 {
     const auto trades = getMarketData("fixtures/trades.csv");
 
-    //Considering the trades is a option we check for value.
     ASSERT_TRUE(trades.has_value());
-    //Checks for correct length
     EXPECT_EQ(trades->size(), 5u);
 }
 

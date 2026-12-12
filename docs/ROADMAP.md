@@ -69,6 +69,7 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 - [ ] Record hardware, compiler, flags, dataset, repetitions and measurement methodology.
 - [ ] Profile CPU and memory; identify actual bottlenecks and evaluate data structure/algorithm complexity.
 ### Improvements
+- [ ] Evaluate single-dataset caching, read-only sharing across backtests and memory-efficient data layouts, including struct padding and alignment.
 - [ ] Implement at least one evidence-driven optimization and compare before/after results with correctness tests.
 ### Parallel backtests
 - [ ] Implement bounded parallel execution of independent backtests with isolated mutable state; preserve shared-liquidity semantics within each simulation.
