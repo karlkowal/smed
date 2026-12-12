@@ -2,6 +2,6 @@
 
 int main()
 {
-    const auto marketData {getMarketData("test/fixtures/trades.csv")};
+    const auto marketData {getMarketData("test/fixtures/valid/trades.csv")};
     return 0;
 }

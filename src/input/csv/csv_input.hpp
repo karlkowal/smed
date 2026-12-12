@@ -1,6 +1,5 @@
 #pragma once
 
-#include <optional>
 #include <vector>
 #include <string>
 #include <cstdint>
@@ -11,4 +10,4 @@ struct Trade {
     int volume;
 };
 
-std::optional<std::vector<Trade>> getMarketData(const std::string& inputString);
+std::vector<Trade> getMarketData(const std::string& inputString);
