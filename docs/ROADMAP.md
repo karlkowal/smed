@@ -13,7 +13,7 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 ### Market data
 - [x] Define trade fields, CSV schema, timestamp units and numeric conventions.
 - [x] Load a small synthetic fixture; add historical data with documented provenance and licensing when available.
-- [ ] Validate malformed rows, invalid prices/volumes and timestamp ordering; document rejection policy.
+- [x] Validate malformed rows, invalid prices/volumes and timestamp ordering; document rejection policy.
 ### Replay
 - [ ] Process events chronologically with a deterministic tie-break rule.
 - [ ] Expose CLI input and a replay summary; test valid and invalid inputs and repeatability.
