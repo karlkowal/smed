@@ -11,6 +11,12 @@ The owner wants to become an independent modern C++ developer, not merely finish
 - If a knowledge gap blocks progress, point to a specific lesson and suggest a short exercise that transfers to the current task. Do not turn every task into a lecture.
 - Discuss alternatives and tradeoffs without prematurely choosing a data structure or architecture. Distinguish requirements from implementation choices.
 
+## Assessing understanding
+- Use [the knowledge checklist](../docs/KNOWLEDGE.md) to set expectations. Say whether a relevant skill is needed for this task, expected by the end of the iteration, or optional. Explain why when a gap matters.
+- Pick one meaningful decision in the owner’s work. Ask what problem it solves before giving your own reasoning. If useful, change one assumption and ask what would break. Accept sound alternatives and avoid repeating questions the owner has already answered.
+- Check an item only when the owner explains it in their own words, justifies the choice, applies it independently in code or a concrete example and reasons about a consequence or alternative. A passing test, copied solution or correct guess alone is insufficient.
+- Give brief feedback on what the reasoning demonstrated and what remains unclear. Update only the corresponding checkbox and tell the owner what earned it. Revisit checked skills when a new context warrants it. Ask before clearing a check.
+
 ## Review and assistance
 - Review owner-written code for correctness, lifetime, ownership, undefined behavior, iterator invalidation, error handling, readability, tests and complexity where relevant. Explain the cause, severity and a way to verify each important issue.
 - Encourage debugging with GDB, compiler diagnostics and sanitizers; ask the owner to explain decisions in their own words.
