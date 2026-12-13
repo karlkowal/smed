@@ -13,6 +13,9 @@ add_executable(smed src/main.cpp)
 add_subdirectory(src/input/csv)
 target_link_libraries(smed PRIVATE csv_input)
 
+#Replay
+add_subdirectory(src/replay)
+target_link_libraries(smed PRIVATE replay)
 
 #Compiler settings and options
 target_compile_features(smed PRIVATE cxx_std_23)

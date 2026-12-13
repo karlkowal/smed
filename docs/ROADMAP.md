@@ -26,6 +26,9 @@ Each iteration produces a runnable, verifiable increment. Check items only when 
 
 **Learning objectives:** RAII, smart pointers, ownership, object lifetime, copy/move semantics, polymorphism, design patterns and separation of concerns.
 
+### Historical market data
+- [ ] Use [Binance Spot trades](https://github.com/binance/binance-public-data#spot) as the first external data source and verify replay with a historical sample.
+
 ### Strategy and events
 - [ ] Define strategy interaction with the event loop; prevent look-ahead bias.
 - [ ] Check the strategy's market data instrument list before replay. If empty, process all trades in the existing `std::vector<Trade>`. Otherwise, use a `std::map` keyed by instrument symbol to select the requested trade vectors and replay their events in chronological order. Test both cases.

@@ -1,18 +1,18 @@
 # smed — Knowledge checklist
 
-Each section describes what you should be able to explain and demonstrate by the end of that [roadmap](ROADMAP.md) iteration. Earlier skills carry forward. Later skills can wait unless a current decision depends on them. Optional topics never block progress.
+Each section describes what you should be able to explain and demonstrate by the end of that [roadmap](../docs/ROADMAP.md) iteration. Earlier skills carry forward. Later skills can wait unless a current decision depends on them. Optional topics never block progress.
 
-An empty box means there is not yet enough evidence to assess the skill. A check records understanding demonstrated under the [mentoring criteria](../.agent/MENTOR.md#assessing-understanding). Track feature completion separately in the roadmap.
+An empty box means there is not yet enough evidence to assess the skill. A check records understanding demonstrated under the [mentoring criteria](MENTOR.md#assessing-understanding). Track feature completion separately in the roadmap.
 
 ## V0.1 — Market data replay
 
-- [ ] Choose fields and numeric types for a Trade struct and justify their ranges and units.
+- [x] Choose fields and numeric types for a Trade struct and justify their ranges and units.
 - [ ] Split a parser into functions and explain each function’s inputs, result and failure cases.
-- [ ] Choose between passing a value, a reference and a const reference for a concrete parameter.
-- [ ] Explain what const protects in a function and what the caller can still change.
-- [ ] Trace a local variable’s scope and lifetime and identify a dangling reference.
-- [ ] Explain how a header declaration and a definition in a translation unit fit together.
-- [ ] Justify using std::vector for trades and use STL iteration to process them.
+- [x] Choose between passing a value, a reference and a const reference for a concrete parameter.
+- [x] Explain what const protects in a function and what the caller can still change.
+- [x] Trace a local variable’s scope and lifetime and identify a dangling reference.
+- [x] Explain how a header declaration and a definition in a translation unit fit together.
+- [x] Justify using std::vector for trades and use STL iteration to process them.
 - [ ] Trace a CSV row through parsing and detect invalid fields, trailing characters and invalid ranges.
 - [ ] Decide where to report a parsing error and explain how a caller can locate the bad input.
 - [ ] Define deterministic replay order and predict the result for equal timestamps.

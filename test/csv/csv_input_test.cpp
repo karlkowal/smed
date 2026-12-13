@@ -1,18 +1,14 @@
 #include "csv_input.hpp"
 
-#include <stdexcept>
 #include <string>
 
 #include <gtest/gtest.h>
 
 namespace {
 void expect_csv_error(const std::string& file_path, const std::string& expected_error) {
-    try {
-        getMarketData(file_path);
-        FAIL() << "Expected std::runtime_error for " << file_path;
-    } catch (const std::runtime_error& error) {
-        EXPECT_EQ(expected_error, error.what()) << file_path;
-    }
+    const auto result = getMarketData(file_path);
+    ASSERT_FALSE(result.has_value()) << file_path;
+    EXPECT_EQ(expected_error, result.error()) << file_path;
 }
 } 
 
@@ -21,10 +17,11 @@ TEST(CsvInput, ReadsFiveTrades)
 {
     const auto trades {getMarketData("fixtures/valid/trades.csv")};
 
-    EXPECT_EQ(trades.size(), 5u);
+    ASSERT_TRUE(trades.has_value()) << trades.error();
+    EXPECT_EQ(trades->size(), 5u);
 }
 
-TEST(CsvInput, ThrowsForMissingFile)
+TEST(CsvInput, ReturnsErrorForMissingFile)
 {
     expect_csv_error(
         "Invalid path to file",
@@ -32,7 +29,7 @@ TEST(CsvInput, ThrowsForMissingFile)
     );
 }
 
-TEST(CsvInput, ThrowsForInvalidPrice)
+TEST(CsvInput, ReturnsErrorForInvalidPrice)
 {
     expect_csv_error(
         "fixtures/invalid/invalid_price.csv",
@@ -40,7 +37,7 @@ TEST(CsvInput, ThrowsForInvalidPrice)
     );
 }
 
-TEST(CsvInput, ThrowsForInvalidVolume)
+TEST(CsvInput, ReturnsErrorForInvalidVolume)
 {
     expect_csv_error(
         "fixtures/invalid/invalid_volume.csv",
@@ -48,7 +45,7 @@ TEST(CsvInput, ThrowsForInvalidVolume)
     );
 }
 
-TEST(CsvInput, ThrowsForInvalidTimestamp)
+TEST(CsvInput, ReturnsErrorForInvalidTimestamp)
 {
     expect_csv_error(
         "fixtures/invalid/invalid_timestamp.csv",
@@ -56,7 +53,7 @@ TEST(CsvInput, ThrowsForInvalidTimestamp)
     );
 }
 
-TEST(CsvInput, ThrowsForOutOfRangePrice)
+TEST(CsvInput, ReturnsErrorForOutOfRangePrice)
 {
     expect_csv_error(
         "fixtures/out_of_range/price_out_of_range.csv",
@@ -64,7 +61,7 @@ TEST(CsvInput, ThrowsForOutOfRangePrice)
     );
 }
 
-TEST(CsvInput, ThrowsForOutOfRangeVolume)
+TEST(CsvInput, ReturnsErrorForOutOfRangeVolume)
 {
     expect_csv_error(
         "fixtures/out_of_range/volume_out_of_range.csv",
@@ -72,7 +69,7 @@ TEST(CsvInput, ThrowsForOutOfRangeVolume)
     );
 }
 
-TEST(CsvInput, ThrowsForOutOfRangeTimestamp)
+TEST(CsvInput, ReturnsErrorForOutOfRangeTimestamp)
 {
     expect_csv_error(
         "fixtures/out_of_range/timestamp_out_of_range.csv",
@@ -80,7 +77,7 @@ TEST(CsvInput, ThrowsForOutOfRangeTimestamp)
     );
 }
 
-TEST(CsvInput, ThrowsForTrailingCharactersOnPrice)
+TEST(CsvInput, ReturnsErrorForTrailingCharactersOnPrice)
 {
     expect_csv_error(
         "fixtures/trailing_characters/price.csv",
@@ -88,7 +85,7 @@ TEST(CsvInput, ThrowsForTrailingCharactersOnPrice)
     );
 }
 
-TEST(CsvInput, ThrowsForTrailingCharactersOnVolume)
+TEST(CsvInput, ReturnsErrorForTrailingCharactersOnVolume)
 {
     expect_csv_error(
         "fixtures/trailing_characters/volume.csv",
@@ -96,7 +93,7 @@ TEST(CsvInput, ThrowsForTrailingCharactersOnVolume)
     );
 }
 
-TEST(CsvInput, ThrowsForTrailingCharactersOnTimestamp)
+TEST(CsvInput, ReturnsErrorForTrailingCharactersOnTimestamp)
 {
     expect_csv_error(
         "fixtures/trailing_characters/timestamp.csv",
@@ -104,7 +101,7 @@ TEST(CsvInput, ThrowsForTrailingCharactersOnTimestamp)
     );
 }
 
-TEST(CsvInput, ThrowsForInvalidCsvHeader)
+TEST(CsvInput, ReturnsErrorForInvalidCsvHeader)
 {
     expect_csv_error(
         "fixtures/invalid/invalid_header.csv",
@@ -112,7 +109,7 @@ TEST(CsvInput, ThrowsForInvalidCsvHeader)
     );
 }
 
-TEST(CsvInput, ThrowsForNegativeVolume)
+TEST(CsvInput, ReturnsErrorForNegativeVolume)
 {
     expect_csv_error(
         "fixtures/invalid/negative_volume.csv",
@@ -120,7 +117,7 @@ TEST(CsvInput, ThrowsForNegativeVolume)
     );
 }
 
-TEST(CsvInput, ThrowsForZeroVolume)
+TEST(CsvInput, ReturnsErrorForZeroVolume)
 {
     expect_csv_error(
         "fixtures/invalid/zero_volume.csv",
@@ -128,7 +125,7 @@ TEST(CsvInput, ThrowsForZeroVolume)
     );
 }
 
-TEST(CsvInput, ThrowsForNegativePrice)
+TEST(CsvInput, ReturnsErrorForNegativePrice)
 {
     expect_csv_error(
         "fixtures/invalid/negative_price.csv",
@@ -136,7 +133,7 @@ TEST(CsvInput, ThrowsForNegativePrice)
     );
 }
 
-TEST(CsvInput, ThrowsForZeroPrice)
+TEST(CsvInput, ReturnsErrorForZeroPrice)
 {
     expect_csv_error(
         "fixtures/invalid/zero_price.csv",
@@ -144,7 +141,7 @@ TEST(CsvInput, ThrowsForZeroPrice)
     );
 }
 
-TEST(CsvInput, ThrowsForTimestampOutOfOrder)
+TEST(CsvInput, ReturnsErrorForTimestampOutOfOrder)
 {
     expect_csv_error(
         "fixtures/invalid/timestamp_out_of_order.csv",

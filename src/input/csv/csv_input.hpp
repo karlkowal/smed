@@ -1,13 +1,9 @@
 #pragma once
 
+#include "domain/trade.hpp"
+
 #include <vector>
 #include <string>
-#include <cstdint>
+#include <expected>
 
-struct Trade {
-    std::int64_t timestamp_ms;
-    double price;
-    int volume;
-};
-
-std::vector<Trade> getMarketData(const std::string& inputString);
+std::expected<std::vector<Trade>, std::string> getMarketData(const std::string& inputString);
