@@ -1,105 +1,87 @@
-# smed — Product roadmap
+# smed — Roadmap
 
-Each iteration produces a runnable, verifiable increment. Check items only when implemented and verified; this is also the progress tracker. No separate completed list or fixed deadlines. Learning objectives guide mentoring and review; use isolated exercises rather than forcing unsuitable constructs into production code. Adjust scope with the owner as evidence changes. V0.1–V0.4 are the portfolio priorities; a reliable V0.2 is already a useful demonstration.
+First backtest goal — follow a trade from CSV through a strategy, order and fill to a portfolio result you can verify by hand.
 
 ## V0.1 — Market data replay
-**Objective:** Replay historical or synthetic trade events deterministically through a CLI.
 
-**Learning objectives:** STL, structs, functions, references, const correctness, file parsing, error handling, CMake and testing.
+### Next coding task
 
-### Foundation
-- [x] Initialize repository and a minimal CMake/C++23 build with warnings.
-- [x] Establish a small runnable example and test setup (GoogleTest is a candidate).
-### Market data
-- [x] Define trade fields, CSV schema, timestamp units and numeric conventions.
-- [x] Load a small synthetic fixture; add historical data with documented provenance and licensing when available.
-- [x] Validate malformed rows, invalid prices/volumes and timestamp ordering; document rejection policy.
+- **What** — Replace the hardcoded path in [main.cpp](../src/main.cpp) with one CLI argument. Report argument and loading errors with a nonzero exit.
+- **Why** — Replay any CSV without recompiling.
+- **Check** — From the repository root, run `./build/smed test/fixtures/valid/trades.csv`. Expect five trades. Try no argument and a missing file. Both should explain the error and fail.
+
 ### Replay
-- [ ] Process events chronologically with a deterministic tie-break rule.
-- [ ] Expose CLI input and a replay summary; test valid and invalid inputs and repeatability.
 
-**Done:** A clean build can replay a fixture and produce the same result on repeated runs.
-**Out of scope:** Strategies, orders, networking and optimization.
+- [x] Build C++23 with CMake and warnings.
+- [x] Set up a runnable example and tests.
+- [x] Define [trade fields and CSV rules](ARCHITECTURE.md#csv-input-contract).
+- [x] Load a synthetic fixture.
+- [x] Validate rows, prices, volumes and timestamp order.
+- [ ] Verify replay delivers each trade once in file order. For the [fixture](../test/fixtures/valid/trades.csv), prices 100.30 and 100.20 share a timestamp and must arrive in that order. Check empty input.
+- [ ] Finish CLI and summary. After a clean build, verify invalid inputs and repeat the fixture run with identical output.
+
+Expected summary for the fixture
+
+```text
+Trades processed: 5
+First timestamp: 1764579600000
+Last timestamp: 1764579601500
+```
+
+Practice STL, references, const, parsing, error handling, CMake and testing.
 
 ## V0.2 — Backtesting engine
-**Objective:** Run a reference strategy and report reproducible simulated results.
 
-**Learning objectives:** RAII, smart pointers, ownership, object lifetime, copy/move semantics, polymorphism, design patterns and separation of concerns.
+Practice classes, RAII, ownership, smart pointers, lifetime, copy/move and polymorphism.
 
-### Historical market data
-- [ ] Use [Binance Spot trades](https://github.com/binance/binance-public-data#spot) as the first external data source and verify replay with a historical sample.
-
-### Strategy and events
-- [ ] Define strategy interaction with the event loop; prevent look-ahead bias.
-- [ ] Check the strategy's market data instrument list before replay. If empty, process all trades in the existing `std::vector<Trade>`. Otherwise, use a `std::map` keyed by instrument symbol to select the requested trade vectors and replay their events in chronological order. Test both cases.
-- [ ] Implement a simple reference strategy and explicit execution timing (no implicit same-event fills using unavailable information).
-### Execution and portfolio
-- [ ] Define market orders, order/fill lifecycle and rejection rules.
-- [ ] Simulate basic fills with documented price and liquidity assumptions.
-- [ ] Track cash, positions, realized/unrealized PnL and equity; define cost basis, rounding and numeric precision.
-- [ ] Enforce available capital and position constraints; initially propose one instrument, long-only, no leverage (confirm before implementation).
-### Results and correctness
-- [ ] Report return, maximum drawdown and trade/fill counts with defined formulas.
-- [ ] Test accounting invariants, execution timing, edge cases and an end-to-end fixture with known results.
-- [ ] Add reproducible build/test instructions for the owner to incorporate into README; enable CI and ASan/UBSan checks where supported.
-
-**Done:** A strategy can run on a fixture with independently checkable, repeatable results.
-**Out of scope:** Limit orders, shared liquidity, partial fills and live trading.
+- [ ] Connect a strategy to replay. Expose only data available at decision time.
+- [ ] Run a reference strategy with explicit execution timing. Avoid look-ahead and implicit same-event fills.
+- [ ] Trace market orders through acceptance or rejection.
+- [ ] Simulate fills with explicit pricing and liquidity assumptions.
+- [ ] Enforce capital and position limits. Confirm one instrument, long-only and no leverage before implementation.
+- [ ] Update cash, positions, cost basis, realized/unrealized PnL and equity. Define precision and rounding.
+- [ ] Report return, maximum drawdown and trade/fill counts with formulas.
+- [ ] Verify invariants and edge cases against a hand-calculated end-to-end fixture.
+- [ ] Replay all trades when no symbols are requested. Otherwise select vectors via symbol-keyed `std::map` and merge chronologically. Test both paths.
+- [ ] Verify a [Binance Spot](https://github.com/binance/binance-public-data#spot) sample with documented provenance and licensing.
+- [ ] Provide reproducible build/test instructions for the owner's README. Add CI and supported ASan/UBSan checks.
 
 ## V0.3 — Realistic execution
-**Objective:** Improve execution realism without claiming to reconstruct an exchange.
 
-**Learning objectives:** Data structures, algorithms, Big O, iterator invalidation, state management, numerical precision and design tradeoffs.
+Practice algorithms, Big O, iterator validity, state and precision.
 
-### Orders and liquidity
-- [ ] Support market and limit orders, cancellation and partial fills.
-- [ ] Define order eligibility, price priority and time tie-breaks for competing orders.
-- [ ] Implement configurable participation in observed trade volume and shared simulated liquidity across eligible orders/strategies; never allocate more than the modeled event budget.
-- [ ] Define fill pricing, fees, rounding and any optional slippage assumptions.
-### Verification
-- [ ] Test competing orders, partial fills, cancellation, insufficient liquidity, fees and accounting invariants.
-- [ ] Document that historical traded volume is not actual available liquidity; queue position, market impact and exchange matching are not reconstructed.
-
-**Done:** Deterministic scenarios demonstrate correct shared allocation and portfolio accounting.
-**Out of scope:** Full exchange simulation, live execution and calibrated market impact.
+- [ ] Support market and limit orders, partial fills and cancellation.
+- [ ] Define eligibility, price and time priority.
+- [ ] Share modeled liquidity across competing orders and strategies.
+- [ ] Define fills, fees, rounding and optional slippage assumptions.
+- [ ] Test competition, insufficient liquidity, cancellation, fees and accounting invariants.
+- [ ] Document limits of historical volume, queue and market impact modeling.
 
 ## V0.4 — High-performance engine
-**Objective:** Demonstrate measured C++ performance improvements without sacrificing correctness.
 
-**Learning objectives:** Multithreading, thread safety, mutexes, atomics, memory layout, cache locality, templates, concepts, profiling and benchmarking.
+Practice profiling, memory layout, templates, concepts, mutexes and atomics.
 
-### Measurement
-- [ ] Create reproducible workloads and baseline throughput/latency measurements (Google Benchmark is a candidate).
-- [ ] Record hardware, compiler, flags, dataset, repetitions and measurement methodology.
-- [ ] Profile CPU and memory; identify actual bottlenecks and evaluate data structure/algorithm complexity.
-### Improvements
-- [ ] Evaluate single-dataset caching, read-only sharing across backtests and memory-efficient data layouts, including struct padding and alignment.
-- [ ] Implement at least one evidence-driven optimization and compare before/after results with correctness tests.
-### Parallel backtests
-- [ ] Implement bounded parallel execution of independent backtests with isolated mutable state; preserve shared-liquidity semantics within each simulation.
-- [ ] Compare sequential and parallel results for correctness and repeatability; test concurrency with ThreadSanitizer where supported.
-- [ ] Benchmark scaling across worker counts and explain synchronization, scheduling and memory tradeoffs. Learn mutexes and atomics without forcing shared state into the engine.
-- [ ] Document limitations and results without unsupported performance claims.
-
-**Done:** Reproducible benchmarks, at least one justified optimization and working parallel independent backtests can be demonstrated with verified correctness.
-**Out of scope:** Arbitrary latency targets, distributed execution and premature lock-free design.
+- [ ] Establish repeatable throughput and latency baselines.
+- [ ] Record hardware, compiler, flags, dataset, repetitions and method.
+- [ ] Profile CPU and memory. Identify bottlenecks and algorithmic costs.
+- [ ] Evaluate caching, read-only sharing, padding, alignment and locality.
+- [ ] Measure one justified optimization before and after. Verify correctness.
+- [ ] Bound parallel independent runs. Isolate mutable state and preserve shared liquidity within each run.
+- [ ] Verify repeatable results against sequential runs. Use TSan where supported.
+- [ ] Measure scaling by worker count. Explain scheduling, synchronization and memory costs.
+- [ ] Publish measured results and limitations.
 
 ## V0.5 — Hosted service
-**Objective:** Make the engine usable through a hosted interface after core portfolio priorities.
 
-**Learning objectives:** Networking, API design, deployment and operational reliability.
-- [ ] Separate reusable engine from CLI/server entry points when justified.
-- [ ] Add a minimal REST API with validation, bounded resources and appropriate access controls.
-- [ ] Package with Docker; use Terraform and GitHub Actions for reproducible deployment to Hetzner Cloud (region and size chosen from measured needs and budget).
-- [ ] Add health checks, logs, monitoring, secret handling and rollback instructions.
+After core portfolio milestones, practice networking and operations.
 
-**Done:** A documented deployment runs a backtest and returns results securely.
-**Out of scope:** Real-money orders.
+- [ ] Separate engine and entry points when justified.
+- [ ] Run a backtest via REST with validation, access controls and resource limits.
+- [ ] Deploy reproducibly with Docker, Terraform and GitHub Actions to Hetzner Cloud within approved budget.
+- [ ] Verify health checks, logs, monitoring, secrets and rollback.
 
 ## V1.0 — Portfolio release
-**Objective:** Publish a stable, demonstrable version; an earlier core-only portfolio release is encouraged.
-- [ ] Verify clean build, tests, sample data and reproducible demo.
-- [ ] Review licensing, secrets, limitations and actual architecture.
-- [ ] Owner writes README with usage, design rationale and measured results; tag a release.
 
-**Done:** Another developer can reproduce the advertised functionality.
+- [ ] Verify a reproducible demo with a clean build, tests and sample data.
+- [ ] Review licensing, secrets, limitations and architecture.
+- [ ] Owner writes README with usage, design and measurements. Tag release.

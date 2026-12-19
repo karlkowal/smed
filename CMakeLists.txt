@@ -17,6 +17,10 @@ target_link_libraries(smed PRIVATE csv_input)
 add_subdirectory(src/replay)
 target_link_libraries(smed PRIVATE replay)
 
+#CLI parser
+add_subdirectory(src/cli)
+target_link_libraries(smed PRIVATE cli)
+
 #Compiler settings and options
 target_compile_features(smed PRIVATE cxx_std_23)
 target_compile_options(smed PRIVATE -Wall -Wextra -Wpedantic)
