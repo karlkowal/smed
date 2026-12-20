@@ -7,7 +7,8 @@
 #include <array>
 
 namespace {
-    std::optional<Strategy_type> validate_strategy(std::string_view strategy_input);
+    std::expected<Strategy_type, Cli_input_error> validate_strategy(int argc, char *argv[], int current_index);
+    std::expected<std::int64_t, Cli_input_error> validate_capital(int argc, char *argv[], int current_index);
 }
 
 namespace cli {
@@ -29,37 +30,21 @@ namespace cli {
                 input.market_data = argv[++i];
             }
             else if (arg == "--strategy" || arg == "-s") {
-                if (argc <= i + 1){
-                    return std::unexpected(Cli_input_error::INVALID_ARG);
-                } 
-
-                std::string_view strategy_text {argv[++i]};
-                auto strategy {validate_strategy(strategy_text)};
-                if(!strategy.has_value()){
-                    return std::unexpected(Cli_input_error::INVALID_STRATEGY);
+                auto strategy {validate_strategy(argc, argv, i)};
+                if(!strategy){
+                    return std::unexpected(strategy.error());
                 }
 
                 input.strategy = strategy.value();
             }
             else if (arg == "--capital" || arg == "-c") {
-                if (argc <= i + 1) {
-                    return std::unexpected(Cli_input_error::INVALID_ARG);
-                } 
-
-                try {
-                    std::size_t pos{};
-                    const std::string capital_string{argv[++i]};
-                    const auto capital {std::stoll(capital_string, &pos)};
-                    if (capital_string.size() != pos) {
-                        return std::unexpected(Cli_input_error::BAD_CONVERSION);
-                    }
-
-                    input.capital = capital;
-                } catch (std::out_of_range&) {
-                    return std::unexpected(Cli_input_error::OUT_OF_RANGE);
-                } catch (std::invalid_argument&) {
-                    return std::unexpected(Cli_input_error::INVALID_ARG);
+                auto capital {validate_capital(argc, argv, i)};
+                if(!capital) {
+                    return std::unexpected(capital.error());
                 }
+
+                input.capital = capital.value();
+
             }
             else {
                 return std::unexpected(Cli_input_error::INVALID_ARG);
@@ -116,19 +101,48 @@ namespace cli {
     }
 }
 namespace{
-    std::optional<Strategy_type> validate_strategy(std::string_view strategy_input) {
+    std::expected<Strategy_type, Cli_input_error> validate_strategy(int argc, char *argv[], int current_index) {
+        if (argc <= current_index + 1){
+            return std::unexpected(Cli_input_error::INVALID_ARG);
+        } 
+
+        std::string_view strategy_text {argv[++current_index]};
+
         constexpr std::array strategies{
             std::pair{"buy_and_hold", Strategy_type::BuyAndHold}
         };
     
-        const auto it = std::ranges::find_if(strategies,[strategy_input](const auto& strategy) {
-            return strategy.first == strategy_input;
+        const auto it = std::ranges::find_if(strategies,[strategy_text](const auto& strategy) {
+            return strategy.first == strategy_text;
         });
     
         if (it == strategies.end()) {
-            return std::nullopt;
+            return std::unexpected(Cli_input_error::INVALID_STRATEGY);
         }
     
         return it->second;
     }
+
+    std::expected<std::int64_t, Cli_input_error> validate_capital(int argc, char *argv[], int current_index) {
+        if (argc <= current_index + 1) {
+            return std::unexpected(Cli_input_error::INVALID_ARG);
+        } 
+
+        try {
+            std::size_t pos{};
+            const std::string capital_string{argv[++current_index]};
+            const auto capital {std::stoll(capital_string, &pos)};
+            if (capital_string.size() != pos) {
+                return std::unexpected(Cli_input_error::BAD_CONVERSION);
+            }
+
+            return capital;
+        } catch (std::out_of_range&) {
+            return std::unexpected(Cli_input_error::OUT_OF_RANGE);
+        } catch (std::invalid_argument&) {
+            return std::unexpected(Cli_input_error::INVALID_ARG);
+        }
+    }
+
+
 }
