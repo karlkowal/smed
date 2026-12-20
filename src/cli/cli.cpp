@@ -30,7 +30,7 @@ namespace cli {
                 input.market_data = argv[++i];
             }
             else if (arg == "--strategy" || arg == "-s") {
-                auto strategy {validate_strategy(argc, argv, i)};
+                auto strategy {validate_strategy(argc, argv, ++i)};
                 if(!strategy){
                     return std::unexpected(strategy.error());
                 }
@@ -38,13 +38,12 @@ namespace cli {
                 input.strategy = strategy.value();
             }
             else if (arg == "--capital" || arg == "-c") {
-                auto capital {validate_capital(argc, argv, i)};
+                const auto capital {validate_capital(argc, argv, ++i)};
                 if(!capital) {
                     return std::unexpected(capital.error());
                 }
 
                 input.capital = capital.value();
-
             }
             else {
                 return std::unexpected(Cli_input_error::INVALID_ARG);
@@ -66,7 +65,7 @@ namespace cli {
         switch (error) {
     
             case Cli_input_error::HELP:
-                std::println("Usage: smed --data <file.csv> [--strategy <name>] [--capital <integer>]\n"
+                std::println("Usage: smed --data <file.csv> [--strategy <name>] --capital <integer>\n"
                              "  -d, --data       Path to the trades CSV file\n"
                              "  -s, --strategy   Strategy name (reserved for future use)\n"
                              "  -c, --capital    Capital as an integer\n"
@@ -102,11 +101,11 @@ namespace cli {
 }
 namespace{
     std::expected<Strategy_type, Cli_input_error> validate_strategy(int argc, char *argv[], int current_index) {
-        if (argc <= current_index + 1){
+        if (argc <= current_index){
             return std::unexpected(Cli_input_error::INVALID_ARG);
         } 
 
-        std::string_view strategy_text {argv[++current_index]};
+        std::string_view strategy_text {argv[current_index]};
 
         constexpr std::array strategies{
             std::pair{"buy_and_hold", Strategy_type::BuyAndHold}
@@ -124,13 +123,13 @@ namespace{
     }
 
     std::expected<std::int64_t, Cli_input_error> validate_capital(int argc, char *argv[], int current_index) {
-        if (argc <= current_index + 1) {
+        if (argc <= current_index) {
             return std::unexpected(Cli_input_error::INVALID_ARG);
         } 
 
         try {
             std::size_t pos{};
-            const std::string capital_string{argv[++current_index]};
+            const std::string capital_string{argv[current_index]};
             const auto capital {std::stoll(capital_string, &pos)};
             if (capital_string.size() != pos) {
                 return std::unexpected(Cli_input_error::BAD_CONVERSION);

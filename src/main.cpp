@@ -5,10 +5,6 @@
 #include <cstdio>
 #include <print>
 
-void print_trade(const Trade& trade) {
-    std::println("Timestamp {}, Price {}, Volume {}", trade.timestamp_ms, trade.price, trade.volume);
-}
-
 int main(int argc, char* argv[])
 {
     const auto input = cli::parse_cli(argv, argc);
@@ -23,6 +19,23 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    replay(market_data.value(), print_trade);
+    //Just for testing replay function and callback.
+    std::size_t count{};
+    std::int64_t first_time{};
+    std::int64_t last_time{};
+    auto callback = [&count, &last_time, &first_time](const Trade &trade) {
+        ++count;
+        if(count == 1) {
+            first_time = trade.timestamp_ms;
+        }
+        last_time = trade.timestamp_ms;
+    };
+
+    replay(market_data.value(), callback);
+
+    std::println("Trades processed: {}", count);
+    std::println("First timestamp: {}", first_time);
+    std::println("Last timestamp: {}", last_time);
+
     return 0;
 }

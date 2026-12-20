@@ -22,3 +22,4 @@ include(GoogleTest)
 gtest_discover_tests(csv_input_test
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
 )
+gtest_discover_tests(replay_test)
