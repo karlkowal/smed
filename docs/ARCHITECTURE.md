@@ -1,6 +1,8 @@
 # smed — Architecture
 
-[main](../src/main.cpp) → [getMarketData](../src/input/csv/csv_input.cpp) → [replay](../src/replay/replay.cpp) → `print_trade`
+[main](../src/main.cpp) parses [CLI arguments](../src/cli/cli.cpp), loads trades with [getMarketData](../src/input/csv/csv_input.cpp) and calls [replay](../src/replay/replay.cpp).
+
+The callback counts delivered trades, records the first timestamp on the first call and updates the last timestamp on every call. After replay, `main` prints all three values. A header-only CSV produces a count of zero and two zero timestamps.
 
 ## CSV input contract
 

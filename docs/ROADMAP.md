@@ -4,11 +4,15 @@ First backtest goal — follow a trade from CSV through a strategy, order and fi
 
 ## V0.1 — Market data replay
 
-### Next coding task
+### Run the V0.1 example
 
-- **What** — Replace the hardcoded path in [main.cpp](../src/main.cpp) with one CLI argument. Report argument and loading errors with a nonzero exit.
-- **Why** — Replay any CSV without recompiling.
-- **Check** — From the repository root, run `./build/smed test/fixtures/valid/trades.csv`. Expect five trades. Try no argument and a missing file. Both should explain the error and fail.
+From the repository root, build and test with `bash test.sh`, then run
+
+```bash
+./build/smed --data test/fixtures/valid/trades.csv --capital 10000
+```
+
+V0.1 requires positive starting capital for the CLI. It only replays trades, so the amount does not affect the summary.
 
 ### Replay
 
@@ -17,8 +21,8 @@ First backtest goal — follow a trade from CSV through a strategy, order and fi
 - [x] Define [trade fields and CSV rules](ARCHITECTURE.md#csv-input-contract).
 - [x] Load a synthetic fixture.
 - [x] Validate rows, prices, volumes and timestamp order.
-- [ ] Verify replay delivers each trade once in file order. For the [fixture](../test/fixtures/valid/trades.csv), prices 100.30 and 100.20 share a timestamp and must arrive in that order. Check empty input.
-- [ ] Finish CLI and summary. After a clean build, verify invalid inputs and repeat the fixture run with identical output.
+- [x] Verify replay delivers each trade once in file order. For the [fixture](../test/fixtures/valid/trades.csv), prices 100.30 and 100.20 share a timestamp and must arrive in that order. Check empty input.
+- [x] Finish CLI and summary. After a clean build, verify invalid inputs and repeat the fixture run with identical output.
 
 Expected summary for the fixture
 
@@ -33,6 +37,15 @@ Practice STL, references, const, parsing, error handling, CMake and testing.
 ## V0.2 — Backtesting engine
 
 Practice classes, RAII, ownership, smart pointers, lifetime, copy/move and polymorphism.
+
+### V0.1 follow-up
+
+- [ ] Check for CSV stream errors after the read loop. Verify that a read failure after a valid row returns an error without partial data.
+- [ ] Automate CLI checks for the fixture summary, repeatability, missing arguments, invalid capital, unsupported strategies and unreadable files. Check exit codes and diagnostics.
+- [ ] Correct the price diagnostics for NaN and infinity. Test that the message identifies a non-finite price and the offending line.
+- [ ] Clarify the CSV parsing and build script comments. Align CSV reader and parser names with the project's `snake_case` convention.
+
+### Engine and validation
 
 - [ ] Connect a strategy to replay. Expose only data available at decision time.
 - [ ] Run a reference strategy with explicit execution timing. Avoid look-ahead and implicit same-event fills.
