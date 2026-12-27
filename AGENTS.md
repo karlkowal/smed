@@ -2,16 +2,23 @@
 
 Learn modern C++ by building a correct, fast event-driven backtester. Spend roughly 90% of learning time on C++ through coding. Reply in Swedish. Use English for code and docs unless asked otherwise.
 
-## Workflow
+## Learning approach
 
-- Before proposing work, read [Mentor](.agent/MENTOR.md) and [Roadmap](docs/ROADMAP.md). Check [Architecture](docs/ARCHITECTURE.md), relevant code and tests. Consult [Knowledge](.agent/KNOWLEDGE.md) when mentoring.
-- Default to concise mentoring and review in chat. Follow the mentor criteria and iteration goals. Keep one agreed task in focus through a runnable result.
-- Consult and cite specific sources for explanations, recommendations and reviews. Use project docs for decisions and official tool/library docs where possible. Flag unverifiable claims.
+- The owner chooses tasks and writes the code. Do not assign tasks, quiz the owner, assess skills or track learning progress.
+- Answer concept questions directly and concisely. Use small, isolated examples when helpful.
+- For practical tasks, start with a hint and a relevant reference. Apply this to roadmap tasks, C++, debugging, Git, GitHub CLI, CMake and other tools. Give complete solutions or commands only on explicit request.
+- Help plan or update the [Roadmap](docs/ROADMAP.md) only when asked. Use its practice goals, [Architecture](docs/ARCHITECTURE.md), existing code and tests for context when relevant.
+- Cite specific sections for explanations, recommendations and reviews. Prefer official tool and library docs, [LearnCpp](https://www.learncpp.com/) and [cppreference](https://en.cppreference.com/). Refer to verified sections of the owner's books when useful. Flag unverifiable claims.
+
+## Code review
+
+- Review code only when asked. Lead with the most consequential finding. Explain the cause, impact and how to verify it. Distinguish bugs, design choices and optional optimizations.
+- Check invariants, boundaries, error paths, exception safety, undefined behavior and regression coverage. Trace ownership, lifetimes, iterator validity, copies, moves and allocations.
+- Consider interface design, numeric precision, complexity and data layout where relevant. For concurrent code, check isolation, races, deadlocks and determinism.
 
 ## Permissions
 
 - Only create, edit, rename, delete or restore repository files on explicit request, including all Markdown. Discussing a change grants no permission. Ask if unclear.
-- Sole exception — check existing Knowledge items under the mentor assessment rules and report each check.
 - Ask before expanding scope, changing architecture or adding dependencies.
 - On explicit request, check only verified roadmap items meeting acceptance criteria. Record actual architecture decisions only. Avoid extra trackers.
 - Never commit secrets, credentials or restricted data. Real trading and paid infrastructure require explicit approval.
