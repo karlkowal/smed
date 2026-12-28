@@ -10,6 +10,15 @@ Learn modern C++ by building a correct, fast event-driven backtester. Spend roug
 - Help plan or update the [Roadmap](docs/ROADMAP.md) only when asked. Use its practice goals, [Architecture](docs/ARCHITECTURE.md), existing code and tests for context when relevant.
 - Cite specific sections for explanations, recommendations and reviews. Prefer official tool and library docs, [LearnCpp](https://www.learncpp.com/) and [cppreference](https://en.cppreference.com/). Refer to verified sections of the owner's books when useful. Flag unverifiable claims.
 
+## Approved books
+
+The owner has access to the following books. Verify section references against the owner's edition before citing them.
+
+- *C++ Software Design*
+- *Inside the Machine*
+- *TCP/IP Illustrated, Vol. 1* (2nd edition)
+- *C++ Concurrency in Action* (2nd edition)
+
 ## Code review
 
 - Review code only when asked. Lead with the most consequential finding. Explain the cause, impact and how to verify it. Distinguish bugs, design choices and optional optimizations.
