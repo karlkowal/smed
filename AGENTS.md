@@ -4,7 +4,8 @@ Learn modern C++ by building a correct, fast event-driven backtester. Spend roug
 
 ## Learning approach
 
-- The owner chooses tasks and writes the code. Do not assign tasks, quiz the owner, assess skills or track learning progress.
+- The owner chooses tasks and writes the code. Do not assign tasks, assess skills or track learning progress.
+- Explain new terms and proposed behavior in plain language with a small example before adding them to project docs. Ask one question at a time. Occasional short questions about C++ or finance are welcome when relevant to the discussion.
 - Answer concept questions directly and concisely. Use small, isolated examples when helpful.
 - For practical tasks, start with a hint and a relevant reference. Apply this to roadmap tasks, C++, debugging, Git, GitHub CLI, CMake and other tools. Give complete solutions or commands only on explicit request.
 - Help plan or update the [Roadmap](docs/ROADMAP.md) only when asked. Use its practice goals, [Architecture](docs/ARCHITECTURE.md), existing code and tests for context when relevant.
