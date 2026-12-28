@@ -1,10 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
 
-#If compiled version is not specifed use g++14
-if(NOT DEFINED CMAKE_CXX_COMPILER)
-    set(CMAKE_CXX_COMPILER g++-14)
-endif()
-
 #Base projekt settings.
 project(smed LANGUAGES CXX)
 add_executable(smed src/main.cpp)
